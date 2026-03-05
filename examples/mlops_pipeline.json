@@ -1,0 +1,52 @@
+{
+  "product": "ai-productivity-solution",
+  "environment": "demo",
+  "dataset": {
+    "name": "clinical_notes_sanitized",
+    "version": "2026-02-15"
+  },
+  "stages": [
+    {
+      "name": "train",
+      "container_image": "ghcr.io/org/ml-train@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "inputs": ["dataset", "features"],
+      "outputs": ["model_artifact"]
+    },
+    {
+      "name": "evaluate",
+      "container_image": "ghcr.io/org/ml-eval@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "metrics": {
+        "accuracy_min": 0.85,
+        "latency_ms_p95_max": 500
+      }
+    },
+    {
+      "name": "register",
+      "container_image": "ghcr.io/org/ml-registry@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "registry": "mlflow",
+      "model_name": "text_classifier",
+      "model_version": "1.3.0"
+    },
+    {
+      "name": "deploy",
+      "container_image": "ghcr.io/org/model-server@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "deployment": {
+        "strategy": "canary",
+        "traffic_percent": 10
+      }
+    }
+  ],
+  "release_gates": {
+    "manual_approval_required": true,
+    "evaluation_required": true,
+    "evidence_artifact": "eval_summary.json"
+  },
+  "rollback": {
+    "strategy": "revert_to_last_known_good",
+    "last_known_good": {
+      "model_version": "1.2.4",
+      "container_image": "ghcr.io/org/model-server@sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+  }
+}
+

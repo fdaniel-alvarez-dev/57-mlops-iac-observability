@@ -1,0 +1,19 @@
+{
+  "product": "ai-productivity-solution",
+  "environment": "demo",
+  "dataset": {
+    "name": "clinical_notes_sanitized",
+    "version": ""
+  },
+  "stages": [
+    {
+      "name": "train",
+      "container_image": "ghcr.io/org/ml-train:latest"
+    }
+  ],
+  "release_gates": {
+    "manual_approval_required": false
+  },
+  "rollback": {}
+}
+

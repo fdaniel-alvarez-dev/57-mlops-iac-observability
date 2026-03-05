@@ -1,0 +1,34 @@
+{
+  "environment": "demo",
+  "controls": {
+    "plan_before_apply": true,
+    "immutable_artifacts": true
+  },
+  "resources": [
+    {
+      "id": "k8s/namespace/ai-platform",
+      "type": "kubernetes_namespace",
+      "labels": {
+        "owner": "platform",
+        "cost_center": "rnd"
+      }
+    },
+    {
+      "id": "k8s/deployment/model-server",
+      "type": "kubernetes_deployment",
+      "replicas": 3,
+      "image": "ghcr.io/org/model-server@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "resources": {
+        "cpu": "500m",
+        "memory": "1Gi"
+      }
+    },
+    {
+      "id": "aws/s3/model-artifacts",
+      "type": "aws_s3_bucket",
+      "versioning": true,
+      "encryption": "AES256"
+    }
+  ]
+}
+

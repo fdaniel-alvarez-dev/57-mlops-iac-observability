@@ -1,0 +1,15 @@
+{
+  "data_classification": "regulated",
+  "pii_redaction": true,
+  "audit_logging": "enabled",
+  "data_retention_days": 365,
+  "access_control": {
+    "least_privilege": true,
+    "break_glass": true
+  },
+  "responsible_ai": {
+    "bias_review_required": true,
+    "human_in_the_loop_for_high_risk": true
+  }
+}
+

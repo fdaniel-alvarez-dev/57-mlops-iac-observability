@@ -1,0 +1,24 @@
+{
+  "environment": "demo",
+  "resources": [
+    {
+      "id": "k8s/namespace/ai-platform",
+      "type": "kubernetes_namespace",
+      "labels": {
+        "owner": "platform",
+        "cost_center": "rnd"
+      }
+    },
+    {
+      "id": "k8s/deployment/model-server",
+      "type": "kubernetes_deployment",
+      "replicas": 2,
+      "image": "ghcr.io/org/model-server@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "resources": {
+        "cpu": "500m",
+        "memory": "1Gi"
+      }
+    }
+  ]
+}
+

@@ -1,0 +1,25 @@
+{
+  "logs": {
+    "structured": true,
+    "correlation_id": true,
+    "pii_scrubbed": true
+  },
+  "traces": {
+    "enabled": true,
+    "propagation": "w3c_tracecontext",
+    "sampling": "parent_based_traceid_ratio"
+  },
+  "metrics": {
+    "request_latency_ms_p95": true,
+    "error_rate": true,
+    "throughput_rps": true,
+    "saturation_cpu": true
+  },
+  "ai_metrics": {
+    "token_usage": true,
+    "fallback_rate": true,
+    "model_version_label": true,
+    "retrieval_latency_ms_p95": true
+  }
+}
+
